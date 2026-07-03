@@ -31,9 +31,15 @@ const facts = [
         row1Visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5',
       ]"
     >
-      <p class="font-mono text-xs uppercase text-zinc-500 tracking-widest">
-        // platform engineer · healthcare infrastructure · ai-powered systems
-      </p>
+      <div class="flex items-center gap-4 flex-wrap">
+        <p class="font-mono text-xs uppercase text-zinc-500 tracking-widest">
+          // platform engineer · healthcare infrastructure · ai-powered systems
+        </p>
+        <span class="flex items-center gap-1.5 font-mono text-[11px] text-emerald-400 border border-emerald-900/50 bg-emerald-950/30 px-2.5 py-1 rounded-sm">
+          <span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+          Available
+        </span>
+      </div>
 
       <h1 class="text-5xl md:text-7xl font-bold tracking-tight leading-[1.08] text-zinc-100 max-w-4xl">
         I'm not looking for a job.
@@ -120,7 +126,7 @@ const facts = [
             aria-hidden="true"
             class="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]"
           />
-          <span class="font-mono text-sm text-zinc-200">Available · Q3 2026</span>
+          <span class="font-mono text-sm text-zinc-200">Available</span>
         </div>
       </div>
     </div>
