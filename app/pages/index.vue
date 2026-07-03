@@ -5,13 +5,13 @@ const OG_IMAGE = `${SITE_URL}/og-image.png`;
 const title =
   "Onesmus Wane — Backend Engineer · Laravel · PHP · REST APIs · Nairobi, Kenya";
 const description =
-  "Backend Engineer in Nairobi, Kenya. Laravel · PHP · REST APIs · MySQL · Vue.js · Azure. 4+ years building enterprise healthcare, automotive, and agritech platforms. Open to backend and API engineering roles.";
+  "Backend Engineer in Nairobi, Kenya. 5+ years building enterprise platforms used by 53,000+ patients and 350+ hospitals. Laravel · PHP · REST APIs · MySQL · Vue.js · Azure. Currently building AI-powered backend systems.";
 
 useSeoMeta({
   title,
   description,
   keywords:
-    "Onesmus Wane, Backend Engineer Kenya, Laravel Developer Nairobi, PHP Developer Kenya, REST API Developer, MySQL Developer Kenya, Vue.js Developer, Laravel API Backend, Healthcare Backend Developer, Enterprise Backend Engineer, System Architecture Kenya, Azure Blob Storage, Backend Engineer Nairobi, Laravel PHP MySQL Redis",
+    "Onesmus Wane, Backend Engineer Kenya, Laravel Developer Nairobi, PHP Developer Kenya, REST API Developer, MySQL Developer Kenya, Vue.js Developer, Laravel API Backend, Healthcare Backend Developer, Enterprise Backend Engineer, System Architecture Kenya, Azure Blob Storage, Backend Engineer Nairobi, Laravel PHP MySQL Redis, AI Backend Engineer, FastAPI Python Kenya, LLM Integration Laravel, TimescaleDB IoT Kenya",
   robots:
     "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
 
@@ -47,7 +47,7 @@ useHead({
         image: OG_IMAGE,
         jobTitle: "Backend Engineer",
         description:
-          "Backend Engineer specialising in Laravel, PHP, REST APIs, MySQL, and scalable system architecture. 4+ years building enterprise healthcare, automotive, and agritech platforms in production. Transitioning into AI-powered backend systems.",
+          "Backend Engineer specialising in Laravel, PHP, REST APIs, MySQL, and scalable system architecture. 5+ years building enterprise platforms — including the My 1Health system used by 53,000+ patients and 350+ hospitals. Currently building AI-powered backend systems with FastAPI and LLMs.",
         email: "wane.onesmus@my1health.com",
         address: {
           "@type": "PostalAddress",
@@ -160,8 +160,11 @@ useHead({
       <TheImpactMetrics />
       <TheCaseStudies />
       <TheSkillsMatrix />
+      <TheEngineeringChallenges />
+      <TheGitHubActivity />
       <TheEngineeringPhilosophy />
       <TheEngineeringLog />
+      <TheBuildingInPublic />
       <TheStackTerminal />
       <TheQuarterlyTargets />
       <TheParallelSystems />

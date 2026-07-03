@@ -1,11 +1,6 @@
 <script setup lang="ts">
 import type { CaseStudyDetail } from './TheCaseStudyModal.vue'
 
-interface Repo {
-  label: string
-  url: string
-}
-
 interface Project {
   num: string
   tag: string
@@ -15,9 +10,7 @@ interface Project {
   visual: string
   tags: string[]
   metric: string
-  url?: string
-  repos?: Repo[]
-  detail?: CaseStudyDetail
+  detail: CaseStudyDetail
 }
 
 const barHeights = [28, 60, 40, 80, 50, 35, 70, 55, 90, 45, 65, 30]
@@ -27,12 +20,47 @@ const projects: Project[] = [
     num: '01',
     tag: '[HEALTHTECH / PLATFORM]',
     title: 'My 1Health',
-    desc: 'Global medical tourism platform connecting 53,000+ international patients with 350+ accredited hospitals across 20+ countries. End-to-end patient journey management from consultation through recovery.',
+    desc: 'Global medical tourism platform connecting 53,000+ international patients with 350+ accredited hospitals across 20+ countries. End-to-end patient journey from discovery through treatment and recovery.',
     colSpan: 'md:col-span-2',
     visual: 'globe',
-    tags: ['Laravel', 'Vue 3', 'MySQL', 'Redis', 'Healthcare API'],
+    tags: ['Laravel', 'Vue 3', 'Nuxt 3', 'MySQL', 'Azure Blob'],
     metric: 'PATIENTS: 53K+',
-    url: 'https://my1health.com/',
+    detail: {
+      num: '01',
+      tag: '[HEALTHTECH / PLATFORM]',
+      title: 'My 1Health — Global Medical Tourism Platform',
+      subtitle: 'Live production · my1health.com',
+      url: 'https://my1health.com/',
+      role: 'Lead Developer & System Architect',
+      status: 'Live · Active',
+      challenge: 'International patients needed a trusted, secure platform to discover accredited hospitals, compare treatment costs, and manage their entire medical journey across 20+ countries — while handling sensitive medical documents and multi-currency transactions with zero off-the-shelf plugins.',
+      architecture: [
+        { label: 'Nuxt 3 (SSR)', sub: 'public-facing · SEO-optimised · Core Web Vitals target', type: 'frontend' },
+        { label: 'Laravel 11 REST API', sub: 'custom backend · entirely bespoke · no plugins', type: 'api' },
+        { label: 'Sanctum Auth + RBAC', sub: 'patient · partner · hospital admin sessions', type: 'auth' },
+        { label: 'MySQL 8.0 · Redis', sub: 'relational data + session cache', type: 'data' },
+        { label: 'Azure Blob Storage', sub: 'medical documents · patient files · secure retrieval', type: 'infra' },
+        { label: 'WhatsApp AI Agent · Email · Voice', sub: 'automated multi-channel communications', type: 'service' },
+      ],
+      contributions: [
+        'Designed and built all REST API endpoints — no off-the-shelf plugins',
+        'Sanctum authentication for patients, partners, and hospital admins',
+        'Azure Blob Storage integration for medical document upload and retrieval',
+        'Hospital search, filtering, and multi-currency cost estimation engine',
+        'Booking and appointment workflows across 20+ countries',
+        'Insurance and TPA referral module backend',
+        'WhatsApp AI agent integration for real-time patient support',
+        'Led full WordPress → custom Laravel migration with zero data loss',
+      ],
+      overview: 'Global medical tourism platform built entirely on custom Laravel + Nuxt.js — no off-the-shelf plugins. Every feature designed around the specific workflows of international medical tourism: discovery, vetting, booking, document exchange, and post-treatment follow-up.',
+      metrics: [
+        { label: 'PATIENTS SERVED', value: '53K+' },
+        { label: 'HOSPITAL PARTNERS', value: '350+' },
+        { label: 'COUNTRIES', value: '20+' },
+        { label: 'UPTIME', value: '~99.9%' },
+      ],
+      tags: ['Laravel 11', 'Nuxt 3', 'Vue 3', 'MySQL 8.0', 'Redis', 'Azure Blob', 'Sanctum', 'WhatsApp API', 'REST API'],
+    },
   },
   {
     num: '02',
@@ -47,42 +75,94 @@ const projects: Project[] = [
       num: '02',
       tag: '[HEALTHTECH / BACKEND]',
       title: 'IMS — My 1Health Information Management System',
-      subtitle: 'Internal operational platform — no public URL',
+      subtitle: 'Internal operational platform · sole system owner since 2021',
       role: 'Lead Developer & System Architect',
-      status: 'Live · Active', 
-      overview: 'The My 1Health IMS is the operational nerve centre of the medical tourism platform. It consolidates every patient-facing workflow into a single system: from first inquiry and KYC, through treatment plan selection and hospital referral, to post-treatment follow-up and insurance settlement. Case officers manage complex multi-country patient journeys entirely within the system, with full audit trails and SLA tracking on every step.',
+      status: 'Live · Active',
+      challenge: 'Five separate operational domains — patient management, hospital referrals, insurance pre-authorisation, loyalty rewards, and reporting — were running on disconnected manual processes. Case officers managing complex multi-country patient journeys had no single source of truth, causing data inconsistencies and 504 gateway timeouts under peak East African morning load.',
+      architecture: [
+        { label: 'Vue 3 SPA', sub: 'case officer workspace · 56 internal users', type: 'frontend' },
+        { label: 'Laravel 11 Modular Monolith', sub: '5 bounded domain modules · PHP 8.3', type: 'api' },
+        { label: 'Spatie RBAC + Laravel Policies', sub: '6 user roles · object-level access control', type: 'auth' },
+        { label: 'MySQL 8.0 + Redis (dual-role)', sub: 'relational data · cache driver + queue backend', type: 'data' },
+        { label: 'Laravel Horizon', sub: 'background jobs · priority queues · auto-scaling workers', type: 'infra' },
+        { label: 'TPA APIs + Webhook Engine', sub: '50+ insurance partner integrations', type: 'service' },
+        { label: 'Email · WhatsApp · Voice', sub: 'automated patient notification pipeline', type: 'service' },
+      ],
+      contributions: [
+        'Designed modular Laravel monolith (5 bounded domain modules)',
+        'RBAC system: Spatie permissions + Policies → staging data-access bug class eliminated',
+        'Redis dual-role: cache + queue — API timeout rate dropped from 12% to <0.3%',
+        'Insurance TPA webhook integration — outbound API calls reduced by 85%',
+        'Patient lifecycle management from first inquiry through post-treatment',
+        'Automated comms pipeline: email + WhatsApp + voice at every journey step',
+        'Reporting & analytics center (patient flow, TPA settlement, case officer workload)',
+        'Led full WordPress → Laravel migration with zero data loss',
+      ],
+      overview: 'The operational nerve centre of My 1Health. Consolidates every patient-facing workflow — from first inquiry through treatment completion — into a single system with full audit trails and SLA tracking. Sole system owner since 2021: all architectural decisions, delivery, and ~99.9% uptime accountability.',
       metrics: [
         { label: 'PATIENTS MANAGED', value: '53K+' },
-        { label: 'HEALTHCARE FACILITIES', value: '156' },
+        { label: 'FACILITIES', value: '156' },
         { label: 'REFERRAL PARTNERS', value: '120+' },
         { label: 'INSURANCE PARTNERS', value: '50+' },
       ],
       modules: [
-        { name: 'Patient Intake & KYC', desc: 'Multi-step onboarding with document collection, identity verification, and medical history intake. Supports international patient profiles across 20+ countries.' },
-        { name: 'Treatment Plan Builder', desc: 'Case officers build structured treatment packages — hospital selection, specialist matching, procedure pricing, and itinerary — from a curated hospital and specialist database.' },
-        { name: 'Hospital Referral Engine', desc: 'Automated referral dispatch to partner hospitals with real-time status tracking, acceptance workflows, and SLA monitoring on response times.' },
-        { name: 'Insurance & TPA Integration', desc: 'Direct billing module supporting 100+ global insurance providers and TPAs. Handles pre-authorisation, claims submission, and settlement reconciliation.' },
-        { name: 'Case Officer Dashboard', desc: 'Unified workspace for managing concurrent patient cases, internal messaging, task assignment, and escalation workflows with priority queuing.' },
-        { name: 'Reporting & Analytics', desc: 'Executive dashboards covering patient volume, referral conversion rates, hospital partner performance, and revenue by treatment category.' },
-        { name: 'Rewards & Loyalty Engine', desc: 'Backend for the My 1Health Rewards Program — points accrual, redemption rules, tier management, and patient-facing rewards history.' },
+        { name: 'Patient Intake & KYC', desc: 'Multi-step onboarding with document collection, identity verification, and medical history intake across 20+ countries.' },
+        { name: 'Treatment Plan Builder', desc: 'Hospital selection, specialist matching, procedure pricing, and itinerary — from a curated partner database.' },
+        { name: 'Hospital Referral Engine', desc: 'Automated referral dispatch with real-time status tracking, acceptance workflows, and SLA monitoring.' },
+        { name: 'Insurance & TPA Integration', desc: 'Pre-authorisation, claims submission, and settlement reconciliation across 50+ global insurance providers.' },
+        { name: 'Case Officer Dashboard', desc: 'Unified workspace: concurrent case management, in-app messaging, task queue, and escalation workflows.' },
+        { name: 'Reporting & Analytics', desc: 'Executive dashboards: patient volume, referral conversion, hospital partner performance, revenue by channel.' },
+        { name: 'Rewards & Loyalty Engine', desc: 'Points accrual, redemption rules, tier management, and patient-facing rewards history.' },
       ],
-      tags: ['Laravel 11', 'MySQL', 'Redis', 'Horizon Queue Workers', 'REST API', 'Vue 3', 'Role-Based Access Control'],
+      tags: ['Laravel 11', 'PHP 8.3', 'MySQL 8.0', 'Redis', 'Laravel Horizon', 'Spatie RBAC', 'Vue 3', 'REST API', 'Webhooks', 'WhatsApp API'],
     },
   },
   {
     num: '03',
     tag: '[AUTOMOTIVE / PLATFORM]',
     title: 'Premax Autocare',
-    desc: 'Premium automotive care studio platform for Nairobi\'s luxury vehicle market. Full admin system for managing workshop bookings, service records, fleet clients, and website content.',
+    desc: 'Premium automotive care studio platform for Nairobi\'s luxury vehicle market. Full admin system for managing workshop bookings, service records, inventory, POS, and website content.',
     colSpan: 'md:col-span-1',
     visual: 'diamond',
-    tags: ['Vue 3', 'Laravel API', 'MySQL', 'Vuetify', 'Tailwind'],
-    metric: 'VEHICLES: 5K+',
-    url: 'https://www.premaxautoservice.co.ke/',
-    repos: [
-      { label: 'premax', url: 'https://github.com/OnesmusWane/premax' },
-      { label: 'premax-admin', url: 'https://github.com/OnesmusWane/premax-admin' },
-    ],
+    tags: ['Laravel', 'Vue 3', 'Nuxt 3', 'MySQL', 'M-Pesa · Stripe'],
+    metric: 'PAGE 1 GOOGLE',
+    detail: {
+      num: '03',
+      tag: '[AUTOMOTIVE / PLATFORM]',
+      title: 'Premax Autocare — Premium Automotive Studio Platform',
+      subtitle: 'Live production · premaxautoservice.co.ke',
+      url: 'https://www.premaxautoservice.co.ke/',
+      role: 'Lead Developer — built end-to-end from scratch',
+      status: 'Live · Active',
+      challenge: 'Nairobi\'s premium automotive studio had no digital presence and relied entirely on walk-ins and manual bookings. They needed a complete business platform — not just a website — to capture organic search traffic, automate bookings, and manage workshop operations without hiring a dedicated admin team.',
+      architecture: [
+        { label: 'Nuxt 3 SSR (public site)', sub: 'SEO-optimised · service showcase · online booking', type: 'frontend' },
+        { label: 'Vue 3 SPA (admin panel)', sub: 'workshop management · inventory · POS', type: 'frontend' },
+        { label: 'Laravel 11 REST API', sub: 'shared backend · clean API boundaries', type: 'api' },
+        { label: 'Sanctum Auth + RBAC', sub: 'role-based access for workshop staff', type: 'auth' },
+        { label: 'MySQL 8.0', sub: 'bookings · inventory · service records · orders', type: 'data' },
+        { label: 'M-Pesa STK Push · Stripe', sub: 'multi-gateway payment processing', type: 'service' },
+        { label: 'Automated Invoicing Engine', sub: 'quotation generation · payment reconciliation', type: 'api' },
+      ],
+      contributions: [
+        'Built entire platform from scratch — public site + admin panel',
+        'Online booking system with service slot management',
+        'RBAC admin: inventory, POS, booking and purchase management',
+        'Stripe + M-Pesa (STK push + code verification) payment integration',
+        'Automated quotation and invoice generation',
+        'SEO-optimised Nuxt 3 SSR — page 1 Google for target keywords',
+        'Social media management tool integration',
+        'Modular Laravel + Vue.js architecture with clean API boundaries',
+      ],
+      overview: 'Complete business platform — not just a website. Customer-facing side covers service showcase, gallery, online booking, and a product boutique. The backend is a full admin system handling inventory, POS, booking management, automated invoicing, and multi-channel payments.',
+      metrics: [
+        { label: 'SEO RESULT', value: 'Page 1' },
+        { label: 'ORGANIC LIFT', value: '+40%' },
+        { label: 'PAYMENT GATEWAYS', value: '3' },
+        { label: 'BUILD TIME', value: '1 Quarter' },
+      ],
+      tags: ['Laravel 11', 'Nuxt 3', 'Vue 3', 'MySQL 8.0', 'Sanctum', 'M-Pesa', 'Stripe', 'REST API', 'RBAC', 'GitHub Actions'],
+    },
   },
   {
     num: '04',
@@ -91,12 +171,44 @@ const projects: Project[] = [
     desc: 'Creative design, printing and branding platform serving Nairobi enterprises. Public website with e-commerce shop, quote engine, and full content admin for portfolios, services, and client management.',
     colSpan: 'md:col-span-1',
     visual: 'grid',
-    tags: ['Vue 3', 'Laravel API', 'MySQL', 'Tailwind', 'E-commerce'],
-    metric: 'CLIENTS: 30+ PROJECTS',
-    url: 'https://tejprintbrands.com/',
-    repos: [
-      { label: 'tej-printbrands', url: 'https://github.com/OnesmusWane/tej-printbrands' },
-    ],
+    tags: ['Laravel', 'Vue 3', 'Nuxt 3', 'MySQL', 'WhatsApp API'],
+    metric: '30% ORDERS VIA WHATSAPP',
+    detail: {
+      num: '04',
+      tag: '[BRANDING / PLATFORM]',
+      title: 'Tej Printbrands — Creative Studio Business Platform',
+      subtitle: 'Live production · tejprintbrands.com',
+      url: 'https://tejprintbrands.com/',
+      role: 'Lead Developer — built end-to-end from scratch',
+      status: 'Live · Active · June 2026',
+      challenge: 'A Nairobi-based premium creative studio was running all orders and client management through WhatsApp and email — no online presence, no order tracking, and no way to showcase their portfolio to new clients searching online.',
+      architecture: [
+        { label: 'Nuxt 3 SSR (public site)', sub: 'service showcase · portfolio · shop · SEO', type: 'frontend' },
+        { label: 'Vue 3 SPA (admin panel)', sub: 'content · orders · operations management', type: 'frontend' },
+        { label: 'Laravel 11 REST API', sub: 'shared backend · e-commerce + CMS logic', type: 'api' },
+        { label: 'MySQL 8.0', sub: 'products · orders · customers · content', type: 'data' },
+        { label: 'M-Pesa · Stripe', sub: 'online payment processing', type: 'service' },
+        { label: 'WhatsApp Business Integration', sub: 'order channel · now handles ~30% of orders', type: 'service' },
+      ],
+      contributions: [
+        'End-to-end platform built from scratch (public site + admin panel)',
+        'E-commerce with cart, checkout, and product catalogue',
+        'Online booking and quote request system',
+        'WhatsApp order integration — now handles ~30% of orders',
+        'Comprehensive content management system',
+        'Order management and fulfilment tracking',
+        'M-Pesa + Stripe payment processing',
+        'SSR public site for SEO-driven customer acquisition',
+      ],
+      overview: 'End-to-end business platform for a Nairobi creative studio. Public-facing side covers service showcase, portfolio, gallery, blog, and shop with cart and checkout. Admin covers content, orders, and operations. WhatsApp integration added as a bonus feature and now drives ~30% of all orders.',
+      metrics: [
+        { label: 'WHATSAPP ORDERS', value: '~30%' },
+        { label: 'PAYMENT GATEWAYS', value: '2' },
+        { label: 'LAUNCHED', value: 'Jun 2026' },
+        { label: 'BUILD TIME', value: '1 Quarter' },
+      ],
+      tags: ['Laravel 11', 'Nuxt 3', 'Vue 3', 'MySQL 8.0', 'M-Pesa', 'Stripe', 'WhatsApp API', 'REST API', 'E-commerce'],
+    },
   },
   {
     num: '05',
@@ -105,16 +217,36 @@ const projects: Project[] = [
     desc: 'Multi-module farm management system with IoT telemetry integration, covering apiculture, poultry, rabbitry, and horticulture. Paired with a consumer marketplace for selling honey and nuts direct-to-buyer.',
     colSpan: 'md:col-span-1',
     visual: 'wave',
-    tags: ['Laravel 11', 'Nuxt 3', 'IoT Sensors', 'PostgreSQL', 'AI Agent'],
+    tags: ['Laravel 11', 'TimescaleDB', 'MQTT', 'PostgreSQL', 'LLM Agent'],
     metric: 'IN DEVELOPMENT',
     detail: {
       num: '05',
       tag: '[AGRITECH / AGENTIC AI]',
       title: 'Farm Ecosystem Platform',
-      subtitle: 'Currently in active development',
+      subtitle: 'In active development · Q4 2026 target',
       role: 'Founder & Lead Developer',
       status: 'In Development · Q3 2026',
-      overview: 'A unified farm operations platform born from personally running 24 active beehives, 500+ poultry, and 4 acres of horticulture. The system bridges farm management software with IoT sensor telemetry and an agentic AI layer that surfaces predictive insights — when to harvest, detect swarm risk, flag feed conversion anomalies. A paired consumer marketplace allows direct-to-buyer sales of honey and nuts, cutting out middlemen entirely.',
+      challenge: 'Personally running 24 active beehives, 500+ poultry, and 4 acres of horticulture with no data visibility — harvest timing guesswork, manual FCR tracking, and no early warning for hive swarms or crop issues. Off-the-shelf agritech tools don\'t exist for the Kenyan smallholder context.',
+      architecture: [
+        { label: 'Nuxt 3 (Farm Dashboard)', sub: 'real-time sensor feeds · farm health scores', type: 'frontend' },
+        { label: 'Laravel 11 REST API', sub: 'modular farm operations backend', type: 'api' },
+        { label: 'MySQL 8.0', sub: 'operational data: hives · flocks · plots · orders', type: 'data' },
+        { label: 'TimescaleDB (PostgreSQL)', sub: 'IoT telemetry hypertables · 8-week query: 4.2s → 180ms', type: 'data' },
+        { label: 'MQTT Sensor Ingestion', sub: 'weight sensors · soil probes · climate monitors', type: 'ai' },
+        { label: 'LLM Agentic Layer', sub: 'harvest timing · anomaly alerts · seasonal planning', type: 'ai' },
+        { label: 'Consumer Marketplace + M-Pesa', sub: 'direct honey + nut sales · fulfilment', type: 'service' },
+      ],
+      contributions: [
+        'Dual-database architecture: MySQL (operations) + TimescaleDB (telemetry)',
+        'TimescaleDB hypertables with continuous aggregates — query time: 4.2s → 180ms',
+        'MQTT sensor ingestion for hive weight, soil moisture, and climate sensors',
+        'LLM agent for farm ops recommendations (harvest timing, anomaly detection)',
+        'Consumer marketplace for direct honey and nut sales',
+        'M-Pesa payment gateway integration',
+        'Farm command centre dashboard with AI-generated daily action items',
+        'IoT data retention policies: raw 15-min → 90 days, 1-hr aggregates → 2 years',
+      ],
+      overview: 'Unified farm operations platform born from personally running 24 beehives, 500+ poultry, and 4 acres of horticulture. Bridges farm management software with IoT sensor telemetry and an LLM agent that surfaces predictive insights. Paired with a consumer marketplace cutting out middlemen entirely.',
       metrics: [
         { label: 'HIVES MONITORED', value: '24' },
         { label: 'FLOCK SIZE', value: '500+' },
@@ -123,27 +255,19 @@ const projects: Project[] = [
       ],
       modules: [
         { name: 'Farm Command Centre', desc: 'Central dashboard with live sensor feeds, farm health scores, and AI-generated daily action items across all farm units.' },
-        { name: 'Apiculture Module', desc: 'Hive registry with IoT weight sensor integration for tracking honey accumulation and predictive harvest scheduling. Swarm early-warning via weight drop patterns.' },
-        { name: 'Poultry & Rabbitry Module', desc: 'Flock management with cycle tracking, feed conversion ratio (FCR) monitoring, automated climate control schedules, and mortality logging.' },
-        { name: 'Horticulture Module', desc: 'Plot management with crop rotation planning, soil moisture telemetry from drip irrigation network, yield logging, and harvest calendar.' },
-        { name: 'IoT Telemetry Layer', desc: 'Real-time sensor ingestion pipeline for weight sensors (hives), soil moisture probes, and climate sensors. Data stored as time-series for AI analysis.' },
-        { name: 'Agentic AI Ops', desc: 'LLM-powered agent that reads telemetry and farm logs to generate contextual recommendations — harvest timing, feed adjustments, pest risk alerts, and seasonal planning.' },
-        { name: 'Direct Sales Marketplace', desc: 'Consumer-facing storefront for selling raw honey and nuts. Manages inventory sync with farm production logs, order processing, and fulfilment tracking.' },
+        { name: 'Apiculture Module', desc: 'Hive registry with IoT weight sensor integration for honey accumulation tracking and swarm early-warning via sudden weight drop patterns.' },
+        { name: 'Poultry & Rabbitry Module', desc: 'Flock management with cycle tracking, FCR monitoring, automated climate control schedules, and mortality logging.' },
+        { name: 'Horticulture Module', desc: 'Plot management with crop rotation planning, soil moisture telemetry, yield logging, and harvest calendar.' },
+        { name: 'IoT Telemetry Layer', desc: 'Real-time sensor ingestion pipeline. Data stored as time-series with 15-min granularity, 90-day raw retention, and 2-year hourly aggregates.' },
+        { name: 'Agentic AI Ops', desc: 'LLM agent reading telemetry and farm logs to generate contextual recommendations — harvest timing, feed adjustments, pest risk alerts.' },
+        { name: 'Direct Sales Marketplace', desc: 'Consumer storefront for raw honey and nuts. Inventory sync with production logs, order processing, and M-Pesa fulfilment.' },
       ],
-      tags: ['Laravel 11', 'Nuxt 3', 'PostgreSQL', 'IoT Sensors', 'LLM Agent', 'Time-Series DB', 'Tailwind', 'REST API'],
+      tags: ['Laravel 11', 'PostgreSQL', 'TimescaleDB', 'MySQL 8.0', 'MQTT', 'LLM Agent', 'Nuxt 3', 'REST API', 'M-Pesa'],
     },
   },
 ]
 
 const selectedProject = ref<CaseStudyDetail | null>(null)
-
-function handleClick(project: Project) {
-  if (project.url) {
-    window.open(project.url, '_blank', 'noopener,noreferrer')
-  } else if (project.detail) {
-    selectedProject.value = project.detail
-  }
-}
 </script>
 
 <template>
@@ -167,23 +291,18 @@ function handleClick(project: Project) {
         :class="[
           project.colSpan,
           'group relative border border-zinc-800/80 bg-surface p-6 md:p-8 flex flex-col justify-between',
-          'hover:-translate-y-1 hover:border-blue-500 transition-all duration-200 cursor-pointer min-h-75',
+          'hover:-translate-y-1 hover:border-blue-500/60 transition-all duration-200 cursor-pointer min-h-75',
         ]"
-        :aria-label="project.url ? `Visit ${project.title}` : `View ${project.title} details`"
-        :role="project.url ? 'link' : 'button'"
+        :aria-label="`View ${project.title} case study`"
+        role="button"
         tabindex="0"
-        @click="handleClick(project)"
-        @keydown.enter="handleClick(project)"
-        @keydown.space.prevent="handleClick(project)"
+        @click="selectedProject = project.detail"
+        @keydown.enter="selectedProject = project.detail"
+        @keydown.space.prevent="selectedProject = project.detail"
       >
-        <!-- External link or detail arrow -->
+        <!-- Arrow indicator -->
         <div class="absolute top-6 right-6 opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true">
-          <!-- External link icon for URL projects -->
-          <svg v-if="project.url" class="w-5 h-5 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-          </svg>
-          <!-- Internal arrow for modal projects -->
-          <svg v-else class="w-5 h-5 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <svg class="w-5 h-5 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7v10" />
           </svg>
         </div>
@@ -201,15 +320,14 @@ function handleClick(project: Project) {
             <p class="text-zinc-400 text-sm leading-relaxed">{{ project.desc }}</p>
           </div>
 
-          <!-- Bar chart visual — data throughput -->
+          <!-- Bar chart visual -->
           <div v-if="project.visual === 'bars'" aria-hidden="true" class="w-full h-14 border-y border-zinc-800/50 flex items-center justify-between px-4 my-1 opacity-50">
             <div class="flex gap-1 items-end h-8">
               <div v-for="(h, i) in barHeights" :key="i" class="w-1 bg-zinc-700" :style="{ height: `${h}%` }" />
             </div>
-            <div class="font-mono text-[10px] text-zinc-600">NODE_GRAPH_ACTIVE</div>
           </div>
 
-          <!-- Globe / network — global platform -->
+          <!-- Globe / network -->
           <div v-else-if="project.visual === 'globe'" aria-hidden="true" class="w-full h-14 border-y border-zinc-800/50 flex items-center justify-center gap-4 my-1 opacity-50 relative overflow-hidden">
             <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(59,130,246,0.08)_0%,transparent_70%)]" />
             <div class="w-8 h-8 rounded-full border border-zinc-700 relative flex items-center justify-center">
@@ -224,7 +342,7 @@ function handleClick(project: Project) {
             <div class="font-mono text-[10px] text-zinc-600">GLOBAL_NETWORK</div>
           </div>
 
-          <!-- Schema grid — admin / internal system -->
+          <!-- Schema grid -->
           <div v-else-if="project.visual === 'schema'" aria-hidden="true" class="w-full h-14 border-y border-zinc-800/50 flex items-center justify-center gap-2 my-1 opacity-50">
             <div class="grid grid-cols-3 gap-1">
               <div v-for="n in 9" :key="n" class="w-4 h-3 border border-zinc-700 rounded-[1px]" :class="[n % 3 === 0 ? 'bg-blue-500/20 border-blue-500/30' : '']" />
@@ -232,20 +350,20 @@ function handleClick(project: Project) {
             <div class="font-mono text-[10px] text-zinc-600 ml-3">DB_SCHEMA</div>
           </div>
 
-          <!-- Diamond — luxury automotive -->
+          <!-- Diamond -->
           <div v-else-if="project.visual === 'diamond'" aria-hidden="true" class="w-full h-14 border border-zinc-800/50 rounded-sm flex items-center justify-center my-1 opacity-50 relative overflow-hidden">
             <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(59,130,246,0.1)_0%,transparent_70%)]" />
             <div class="w-8 h-8 border border-zinc-700 rotate-45" />
           </div>
 
-          <!-- Grid — creative/branding -->
+          <!-- Grid -->
           <div v-else-if="project.visual === 'grid'" aria-hidden="true" class="w-full h-14 border-y border-zinc-800/50 flex items-center justify-center gap-1 my-1 opacity-50">
             <div class="grid grid-cols-4 gap-1">
               <div v-for="(color, n) in ['bg-zinc-700','bg-zinc-600','bg-zinc-800','bg-zinc-700','bg-zinc-600','bg-blue-500/30','bg-zinc-700','bg-zinc-600']" :key="n" class="w-4 h-5 rounded-[1px]" :class="color" />
             </div>
           </div>
 
-          <!-- Wave — IoT / sensor -->
+          <!-- Wave / IoT -->
           <div v-else-if="project.visual === 'wave'" aria-hidden="true" class="w-full h-14 border-y border-zinc-800/50 flex items-center px-4 gap-1 my-1 opacity-50 overflow-hidden">
             <div class="flex gap-0.5 items-center h-8 flex-1">
               <div
@@ -266,36 +384,14 @@ function handleClick(project: Project) {
             <span v-for="tag in project.tags" :key="tag" class="px-2 py-1 border border-zinc-800">{{ tag }}</span>
           </div>
 
-          <div class="flex items-center justify-between gap-3">
-            <!-- GitHub repo links -->
-            <div v-if="project.repos?.length" class="flex flex-wrap gap-3">
-              <a
-                v-for="repo in project.repos"
-                :key="repo.url"
-                :href="repo.url"
-                target="_blank"
-                rel="noopener noreferrer"
-                :aria-label="`View ${repo.label} on GitHub`"
-                class="flex items-center gap-1.5 font-mono text-[10px] text-zinc-500 hover:text-blue-400 transition-colors"
-                @click.stop
-              >
-                <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
-                </svg>
-                {{ repo.label }}
-              </a>
-            </div>
-            <div v-else class="flex-1" />
-
-            <div class="font-mono text-[10px] shrink-0" :class="project.metric === 'IN DEVELOPMENT' ? 'text-blue-500/70' : 'text-zinc-400'">
+          <div class="flex items-center justify-between">
+            <div class="font-mono text-[10px]" :class="project.metric === 'IN DEVELOPMENT' ? 'text-blue-500/70' : 'text-zinc-400'">
               {{ project.metric }}
             </div>
+            <span class="font-mono text-[10px] text-blue-500/50 group-hover:text-blue-500/80 transition-colors">
+              → view case study
+            </span>
           </div>
-        </div>
-
-        <!-- Hint on non-URL projects -->
-        <div v-if="!project.url && project.detail" class="mt-2 font-mono text-[10px] text-blue-500/50 group-hover:text-blue-500/80 transition-colors">
-          → click to view system architecture
         </div>
       </article>
     </div>

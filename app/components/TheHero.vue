@@ -33,7 +33,11 @@ onMounted(() => {
         that power enterprise software.
       </h1>
 
-      <p class="text-base md:text-lg text-zinc-400 max-w-2xl leading-relaxed font-mono">
+      <p class="text-lg md:text-xl text-zinc-300 max-w-2xl leading-relaxed">
+        Backend Engineer with 5+ years building enterprise healthcare platforms — including the My 1Health system used by 53,000+ patients and 350+ hospitals across 20+ countries.
+      </p>
+
+      <p class="text-sm text-zinc-500 max-w-2xl font-mono">
         Laravel · PHP · REST APIs · Database Design · System Architecture · Cloud Storage · Performance · AI Engineering
       </p>
     </div>
