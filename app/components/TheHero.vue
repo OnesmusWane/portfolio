@@ -8,6 +8,14 @@ onMounted(() => {
   setTimeout(() => { row2Visible.value = true }, 250)
   setTimeout(() => { row3Visible.value = true }, 450)
 })
+
+const facts = [
+  { label: 'At My1Health', value: 'since 2021' },
+  { label: 'Sole IMS owner', value: 'since Apr 2024' },
+  { label: 'Patients on platform', value: '53K+' },
+  { label: 'Incident SLA', value: '< 30 min' },
+  { label: 'Patient data incidents', value: '0' },
+]
 </script>
 
 <template>
@@ -24,22 +32,37 @@ onMounted(() => {
       ]"
     >
       <p class="font-mono text-xs uppercase text-zinc-500 tracking-widest">
-        // backend_engineer · hardened systems · now: ai-powered
+        // platform engineer · healthcare infrastructure · ai-powered systems
       </p>
 
       <h1 class="text-5xl md:text-7xl font-bold tracking-tight leading-[1.08] text-zinc-100 max-w-4xl">
         I'm not looking for a job.
         <span class="text-zinc-500"> I'm looking for</span>
-        a harder problem to solve.
+        a harder engineering problem to solve.
       </h1>
 
+      <!-- Situation paragraph — facts, not claims -->
       <p class="text-lg md:text-xl text-zinc-300 max-w-2xl leading-relaxed">
-        Built the backend that runs My 1Health — 53,000+ patients, 350+ hospitals, ~99.9% uptime since 2021. Now deliberately wiring AI into that same architecture.
+        Joined My1Health in 2021 as an intern. Helped build IMS alongside a senior developer.
+        April 2024 — he left. No replacement. No assistant. I became the sole owner
+        of the system four business segments and 53,000+ patients run on.
+        Real medical records. Sub-30-minute incident SLA at any hour.
+        That's been the job since.
+        Now deliberately expanding into AI-powered systems.
       </p>
 
-      <p class="text-sm text-zinc-500 max-w-2xl font-mono">
-        Laravel · PHP · REST APIs · Database Design · System Architecture · Cloud Storage · Performance · AI Engineering
-      </p>
+      <!-- Facts strip — data points, no adjectives -->
+      <div class="flex flex-wrap gap-2" role="list" aria-label="Key facts">
+        <span
+          v-for="fact in facts"
+          :key="fact.label"
+          role="listitem"
+          class="font-mono text-[11px] border border-zinc-800 text-zinc-500 px-2.5 py-1 rounded-sm"
+        >
+          <span class="text-zinc-600">{{ fact.label }}:</span>
+          {{ fact.value }}
+        </span>
+      </div>
     </div>
 
     <!-- CTA Buttons -->
@@ -84,7 +107,7 @@ onMounted(() => {
       </div>
       <div class="p-4 md:p-6 border-r border-b border-zinc-800/80 flex flex-col gap-2">
         <span class="font-mono text-[10px] uppercase text-zinc-500 tracking-wider">ROLE</span>
-        <span class="font-mono text-sm text-zinc-200">Backend Engineer · Laravel</span>
+        <span class="font-mono text-sm text-zinc-200">Platform Engineer · Laravel</span>
       </div>
       <div class="p-4 md:p-6 border-r border-b border-zinc-800/80 flex flex-col gap-2">
         <span class="font-mono text-[10px] uppercase text-zinc-500 tracking-wider">STACK</span>
