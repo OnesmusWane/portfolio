@@ -14,7 +14,7 @@
         </div>
       </div>
       <div class="font-mono text-[10px] text-zinc-600 uppercase tracking-widest shrink-0">
-        UPDATED: 2026.06.28
+        UPDATED: 2026.07.03
       </div>
     </div>
   </div>

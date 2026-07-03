@@ -53,9 +53,9 @@ const projects: Project[] = [
       overview: 'The My 1Health IMS is the operational nerve centre of the medical tourism platform. It consolidates every patient-facing workflow into a single system: from first inquiry and KYC, through treatment plan selection and hospital referral, to post-treatment follow-up and insurance settlement. Case officers manage complex multi-country patient journeys entirely within the system, with full audit trails and SLA tracking on every step.',
       metrics: [
         { label: 'PATIENTS MANAGED', value: '53K+' },
-        { label: 'HOSPITAL PARTNERS', value: '350+' },
-        { label: 'COUNTRIES', value: '20+' },
-        { label: 'INSURANCE TPAs', value: '100+' },
+        { label: 'HEALTHCARE FACILITIES', value: '156' },
+        { label: 'REFERRAL PARTNERS', value: '120+' },
+        { label: 'INSURANCE PARTNERS', value: '50+' },
       ],
       modules: [
         { name: 'Patient Intake & KYC', desc: 'Multi-step onboarding with document collection, identity verification, and medical history intake. Supports international patient profiles across 20+ countries.' },
@@ -67,12 +67,6 @@ const projects: Project[] = [
         { name: 'Rewards & Loyalty Engine', desc: 'Backend for the My 1Health Rewards Program — points accrual, redemption rules, tier management, and patient-facing rewards history.' },
       ],
       tags: ['Laravel 11', 'MySQL', 'Redis', 'Horizon Queue Workers', 'REST API', 'Vue 3', 'Role-Based Access Control'],
-      metrics: [
-        { label: 'PATIENTS MANAGED', value: '53K+' },
-        { label: 'HOSPITAL PARTNERS', value: '350+' },
-        { label: 'COUNTRIES', value: '20+' },
-        { label: 'INSURANCE TPAs', value: '100+' },
-      ],
     },
   },
   {
@@ -137,12 +131,6 @@ const projects: Project[] = [
         { name: 'Direct Sales Marketplace', desc: 'Consumer-facing storefront for selling raw honey and nuts. Manages inventory sync with farm production logs, order processing, and fulfilment tracking.' },
       ],
       tags: ['Laravel 11', 'Nuxt 3', 'PostgreSQL', 'IoT Sensors', 'LLM Agent', 'Time-Series DB', 'Tailwind', 'REST API'],
-      metrics: [
-        { label: 'HIVES MONITORED', value: '24' },
-        { label: 'FLOCK SIZE', value: '500+' },
-        { label: 'PLOTS', value: '4 Acres' },
-        { label: 'TARGET LAUNCH', value: 'Q4 2026' },
-      ],
     },
   },
 ]

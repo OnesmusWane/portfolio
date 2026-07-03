@@ -3,20 +3,18 @@ const SITE_URL = "https://onesmuswane.netlify.app";
 const OG_IMAGE = `${SITE_URL}/og-image.png`;
 
 const title =
-  "Onesmus Wane — Senior Full-Stack & Agentic AI Engineer · Nairobi, Kenya";
+  "Onesmus Wane — Backend Engineer · Laravel · PHP · REST APIs · Nairobi, Kenya";
 const description =
-  "Full-Stack & Agentic AI Engineer in Nairobi, Kenya. Laravel · Vue 3 · Nuxt · LLM pipelines. Enterprise systems across healthcare, agritech, and automotive. Open to senior roles and contract architecture.";
+  "Backend Engineer in Nairobi, Kenya. Laravel · PHP · REST APIs · MySQL · Vue.js · Azure. 4+ years building enterprise healthcare, automotive, and agritech platforms. Open to backend and API engineering roles.";
 
 useSeoMeta({
-  // Core
   title,
   description,
   keywords:
-    "Onesmus Wane, Senior Full-Stack Engineer Kenya, Laravel Developer Nairobi, Vue Developer Kenya, Nuxt Developer, Agentic AI Engineer, Full-Stack Developer Nairobi, Healthcare Software Kenya, Automotive Software Developer, Agritech IoT Developer, Enterprise Architecture Kenya, PHP Developer Kenya, React Developer, Laravel Vue Nuxt, AI Agent Developer",
+    "Onesmus Wane, Backend Engineer Kenya, Laravel Developer Nairobi, PHP Developer Kenya, REST API Developer, MySQL Developer Kenya, Vue.js Developer, Laravel API Backend, Healthcare Backend Developer, Enterprise Backend Engineer, System Architecture Kenya, Azure Blob Storage, Backend Engineer Nairobi, Laravel PHP MySQL Redis",
   robots:
     "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
 
-  // Open Graph
   ogType: "website",
   ogUrl: SITE_URL,
   ogTitle: title,
@@ -24,22 +22,20 @@ useSeoMeta({
   ogImage: OG_IMAGE,
   ogImageWidth: "1200",
   ogImageHeight: "630",
-  ogImageAlt: "Onesmus Wane — Senior Full-Stack & Agentic AI Engineer",
+  ogImageAlt: "Onesmus Wane — Backend Engineer · Laravel · PHP · REST APIs",
   ogSiteName: "Onesmus Wane",
   ogLocale: "en_US",
 
-  // Twitter / X
   twitterCard: "summary_large_image",
   twitterTitle: title,
   twitterDescription: description,
   twitterImage: OG_IMAGE,
-  twitterImageAlt: "Onesmus Wane — Senior Full-Stack & Agentic AI Engineer",
+  twitterImageAlt: "Onesmus Wane — Backend Engineer · Laravel · PHP · REST APIs",
 });
 
 useHead({
   link: [{ rel: "canonical", href: SITE_URL }],
   script: [
-    // Schema 1: Person
     {
       type: "application/ld+json",
       innerHTML: JSON.stringify({
@@ -49,10 +45,10 @@ useHead({
         name: "Onesmus Wane",
         url: SITE_URL,
         image: OG_IMAGE,
-        jobTitle: "Senior Full-Stack & Agentic AI Engineer",
+        jobTitle: "Backend Engineer",
         description:
-          "Senior Full-Stack and Agentic AI Engineer specialising in enterprise infrastructure, intelligent agent systems, and real-time data pipelines across healthcare, agritech, and automotive sectors.",
-        email: "onesmuswane@my1health.com",
+          "Backend Engineer specialising in Laravel, PHP, REST APIs, MySQL, and scalable system architecture. 4+ years building enterprise healthcare, automotive, and agritech platforms in production. Transitioning into AI-powered backend systems.",
+        email: "wane.onesmus@my1health.com",
         address: {
           "@type": "PostalAddress",
           addressLocality: "Nairobi",
@@ -69,49 +65,44 @@ useHead({
           "MySQL",
           "PostgreSQL",
           "Redis",
+          "REST APIs",
+          "System Architecture",
+          "Azure Blob Storage",
+          "Queue Workers",
+          "Authentication",
+          "Caching",
           "Vue.js",
           "Nuxt.js",
-          "React",
-          "Tailwind CSS",
-          "TypeScript",
           "JavaScript",
-          "Python",
-          "Node.js",
-          "jQuery",
-          "OpenAI",
-          "Anthropic",
-          "LangChain",
-          "RAG Pipelines",
-          "Agentic AI",
-          "LLMs",
-          "Vector Databases",
+          "TypeScript",
+          "Tailwind CSS",
           "Docker",
           "Nginx",
           "GitHub Actions",
           "Linux",
           "Enterprise Architecture",
-          "IoT Systems",
-          "TimescaleDB",
-          "MQTT",
           "Healthcare Software",
           "Insurance Management Systems",
+          "TimescaleDB",
+          "IoT Systems",
           "Agritech",
+          "Python",
+          "FastAPI",
+          "LLM Integrations",
         ],
         hasOccupation: {
           "@type": "Occupation",
-          name: "Software Engineer",
+          name: "Backend Engineer",
           occupationLocation: {
             "@type": "City",
             name: "Nairobi",
           },
           skills:
-            "Laravel, Vue.js, Nuxt.js, PHP, MySQL, Redis, Agentic AI, LLM Pipelines, IoT, Enterprise Architecture",
+            "Laravel, PHP, REST APIs, MySQL, Redis, Vue.js, Azure Blob Storage, System Architecture, Queue Workers",
         },
-        alumniOf: [],
         availableLanguage: [{ "@type": "Language", name: "English" }],
       }),
     },
-    // Schema 2: WebSite
     {
       type: "application/ld+json",
       innerHTML: JSON.stringify({
@@ -119,16 +110,15 @@ useHead({
         "@type": "WebSite",
         "@id": `${SITE_URL}/#website`,
         url: SITE_URL,
-        name: "Onesmus Wane — Portfolio Ledger",
+        name: "Onesmus Wane — Backend Engineer Portfolio",
         description:
-          "Personal portfolio of Onesmus Wane, Senior Full-Stack & Agentic AI Engineer based in Nairobi, Kenya.",
+          "Personal portfolio of Onesmus Wane, Backend Engineer based in Nairobi, Kenya. Laravel, PHP, REST APIs, MySQL, Vue.js.",
         author: { "@id": `${SITE_URL}/#person` },
         inLanguage: "en-US",
         copyrightYear: 2026,
         copyrightHolder: { "@id": `${SITE_URL}/#person` },
       }),
     },
-    // Schema 3: WebPage
     {
       type: "application/ld+json",
       innerHTML: JSON.stringify({
@@ -141,7 +131,7 @@ useHead({
         isPartOf: { "@id": `${SITE_URL}/#website` },
         about: { "@id": `${SITE_URL}/#person` },
         author: { "@id": `${SITE_URL}/#person` },
-        dateModified: "2026-06-28",
+        dateModified: "2026-07-03",
         inLanguage: "en-US",
         breadcrumb: {
           "@type": "BreadcrumbList",
@@ -167,11 +157,14 @@ useHead({
       <TheHero />
       <TheNowStatus />
       <TheMetricTicker />
+      <TheImpactMetrics />
       <TheCaseStudies />
+      <TheSkillsMatrix />
+      <TheEngineeringPhilosophy />
       <TheEngineeringLog />
+      <TheStackTerminal />
       <TheQuarterlyTargets />
       <TheParallelSystems />
-      <TheStackTerminal />
     </main>
     <TheFooter />
   </div>

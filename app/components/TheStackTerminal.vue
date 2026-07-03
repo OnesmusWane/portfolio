@@ -2,19 +2,19 @@
 const rows = [
   {
     label: 'BACKEND',
-    items: ['laravel@11', 'php@8.3', 'mysql', 'redis', 'postgresql', 'sql', 'python', 'node.js'],
+    items: ['laravel@11', 'php@8.3', 'mysql@8', 'redis', 'postgresql', 'rest_api', 'queues', 'caching'],
   },
   {
     label: 'FRONTEND',
-    items: ['vue@3', 'nuxt@3', 'react', 'tailwind', 'javascript', 'typescript', 'jquery'],
+    items: ['vue@3', 'nuxt@3', 'javascript', 'typescript', 'tailwind', 'jquery'],
   },
   {
-    label: 'AI / AGENTIC',
-    items: ['openai', 'anthropic', 'langchain', 'vector_db', 'rag_pipelines'],
+    label: 'CLOUD / INFRA',
+    items: ['azure_blob_storage', 'docker', 'nginx', 'github_actions', 'linux'],
   },
   {
-    label: 'INFRA',
-    items: ['docker', 'nginx', 'github_actions', 'linux'],
+    label: 'AI / EXPLORING',
+    items: ['python', 'fastapi', 'openai', 'anthropic', 'langchain', 'llm_integrations'],
   },
 ]
 </script>
@@ -25,7 +25,6 @@ const rows = [
     aria-labelledby="stack-heading"
     class="max-w-6xl mx-auto px-4 md:px-8 py-24"
   >
-    <!-- Visually hidden heading for SEO + accessibility -->
     <h2 id="stack-heading" class="sr-only">Technology Stack</h2>
 
     <div class="w-full max-w-4xl mx-auto border border-zinc-800/80 bg-[#0A0A0C] rounded-sm overflow-hidden shadow-2xl">
@@ -42,16 +41,22 @@ const rows = [
 
       <!-- Terminal body -->
       <div class="p-6 md:p-8 font-mono text-xs md:text-sm leading-loose overflow-x-auto">
-        <dl class="flex flex-col gap-4 min-w-[600px]">
+        <dl class="flex flex-col gap-4 min-w-150">
           <div v-for="row in rows" :key="row.label" class="flex">
             <span aria-hidden="true" class="text-blue-500 mr-4 shrink-0">›</span>
             <dt class="text-zinc-500 w-32 shrink-0">{{ row.label }}</dt>
             <dd class="text-zinc-300">
               <template v-for="(item, i) in row.items" :key="item">
-                <span>{{ item }}</span>
+                <span :class="row.label === 'AI / EXPLORING' ? 'text-amber-400/80' : ''">{{ item }}</span>
                 <span v-if="i < row.items.length - 1" aria-hidden="true" class="text-zinc-700 mx-2">·</span>
               </template>
             </dd>
+          </div>
+
+          <!-- Note for exploring -->
+          <div class="flex mt-1" aria-hidden="true">
+            <span class="text-blue-500 mr-4 shrink-0 opacity-0">›</span>
+            <span class="text-zinc-700 text-[10px] italic">// AI / EXPLORING — areas in active development, not established expertise</span>
           </div>
 
           <!-- Blinking cursor -->
