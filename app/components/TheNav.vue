@@ -5,7 +5,7 @@ const links = [
   { href: '#index', label: 'home' },
   { href: '#work', label: 'work' },
   { href: '#skills', label: 'skills' },
-  { href: '#log', label: 'log' },
+  { href: '#log', label: 'decisions' },
   { href: '#contact', label: 'contact' },
 ]
 </script>

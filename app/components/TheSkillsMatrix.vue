@@ -57,7 +57,7 @@ const categories: Category[] = [
   {
     label: 'CURRENTLY EXPLORING',
     accent: 'amber',
-    note: 'Active learning — not established expertise',
+    note: 'Deliberate expansion of hardened backend expertise into AI',
     skills: [
       { name: 'Python',          pct: 40, level: 'Learning' },
       { name: 'AI APIs',         pct: 38, level: 'Learning' },

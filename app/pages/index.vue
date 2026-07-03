@@ -159,11 +159,11 @@ useHead({
       <TheMetricTicker />
       <TheImpactMetrics />
       <TheCaseStudies />
+      <TheEngineeringLog />
       <TheSkillsMatrix />
       <TheEngineeringChallenges />
       <TheGitHubActivity />
       <TheEngineeringPhilosophy />
-      <TheEngineeringLog />
       <TheBuildingInPublic />
       <TheStackTerminal />
       <TheQuarterlyTargets />

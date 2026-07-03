@@ -24,17 +24,17 @@ onMounted(() => {
       ]"
     >
       <p class="font-mono text-xs uppercase text-zinc-500 tracking-widest">
-        // backend_engineer · laravel · php · rest_apis · ai_powered_systems
+        // backend_engineer · hardened systems · now: ai-powered
       </p>
 
       <h1 class="text-5xl md:text-7xl font-bold tracking-tight leading-[1.08] text-zinc-100 max-w-4xl">
-        I build scalable
-        <span class="text-zinc-500"> backend systems</span>
-        that power enterprise software.
+        I'm not looking for a job.
+        <span class="text-zinc-500"> I'm looking for</span>
+        a harder problem to solve.
       </h1>
 
       <p class="text-lg md:text-xl text-zinc-300 max-w-2xl leading-relaxed">
-        Backend Engineer with 5+ years building enterprise healthcare platforms — including the My 1Health system used by 53,000+ patients and 350+ hospitals across 20+ countries.
+        Built the backend that runs My 1Health — 53,000+ patients, 350+ hospitals, ~99.9% uptime since 2021. Now deliberately wiring AI into that same architecture.
       </p>
 
       <p class="text-sm text-zinc-500 max-w-2xl font-mono">
@@ -67,7 +67,7 @@ onMounted(() => {
         href="#contact"
         class="font-mono text-sm px-6 py-3 border border-zinc-800 hover:border-zinc-600 text-zinc-500 hover:text-zinc-300 transition-colors rounded-sm tracking-wide"
       >
-        Contact Me
+        Bring me a hard problem
       </a>
     </div>
 
