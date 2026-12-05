@@ -7,7 +7,6 @@ export interface ADR {
   id: string
   fileName: string
   title: string
-  date: string
   projectTag: string
   readTime: string
   status: 'ACCEPTED' | 'PROPOSED' | 'SUPERSEDED'

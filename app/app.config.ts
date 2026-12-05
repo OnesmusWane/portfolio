@@ -1,5 +1,5 @@
 export default defineAppConfig({
-  title: 'Onesmus Wane | Portfolio Ledger',
+  title: 'Onesmus Wane · Senior Backend Engineer',
   author: 'Onesmus Wane',
   links: {
     github: 'https://github.com/OnesmusWane',

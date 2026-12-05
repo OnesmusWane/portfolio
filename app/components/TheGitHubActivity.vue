@@ -46,13 +46,8 @@ function langColor(repo: GitHubRepo): string {
     class="max-w-6xl mx-auto px-4 md:px-8 py-24 border-t border-zinc-800/80"
   >
     <!-- Section header -->
-    <div class="flex items-baseline justify-between mb-12 flex-wrap gap-4">
-      <div class="flex items-baseline gap-4">
-        <span class="font-mono text-xs text-zinc-500 uppercase tracking-widest">// github_activity</span>
-        <h2 id="github-heading" class="text-2xl font-semibold tracking-tight text-zinc-100">
-          GitHub
-        </h2>
-      </div>
+    <div class="flex items-end justify-between flex-wrap gap-x-4">
+      <AppSectionHeader eyebrow="// github" title="Code you can look at" heading-id="github-heading" />
       <a
         v-if="data?.profileUrl"
         :href="data.profileUrl"
@@ -70,7 +65,7 @@ function langColor(repo: GitHubRepo): string {
 
     <!-- Private-work note -->
     <p class="font-mono text-[11px] text-zinc-600 mb-10 -mt-6">
-      // Most client work (IMS, My 1Health) lives in private repositories · GitHub reflects personal and open-source projects
+      // IMS and my1health.com live in private company repositories · repos marked private are available to walk through on request
     </p>
 
     <!-- ── Repos grid ───────────────────────────────────────────────────── -->
@@ -98,13 +93,17 @@ function langColor(repo: GitHubRepo): string {
 
       <!-- Repos -->
       <div v-else-if="repos.length" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        <a
+        <component
+          :is="repo.isPublic ? 'a' : 'div'"
           v-for="repo in repos"
           :key="repo.name"
-          :href="repo.url"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="group border border-zinc-800/60 bg-surface p-5 rounded-sm hover:border-blue-500/40 transition-all duration-200 flex flex-col gap-3"
+          :href="repo.isPublic ? repo.url : undefined"
+          :target="repo.isPublic ? '_blank' : undefined"
+          :rel="repo.isPublic ? 'noopener noreferrer' : undefined"
+          :class="[
+            'group border border-zinc-800/60 bg-surface p-5 rounded-sm transition-all duration-200 flex flex-col gap-3',
+            repo.isPublic ? 'hover:border-blue-500/40' : '',
+          ]"
         >
           <!-- Top row: name + pinned badge -->
           <div class="flex items-start justify-between gap-2">
@@ -117,6 +116,10 @@ function langColor(repo: GitHubRepo): string {
                 {{ repo.name }}
               </span>
             </div>
+            <span
+              v-if="!repo.isPublic"
+              class="font-mono text-[9px] uppercase tracking-widest text-zinc-600 border border-zinc-800 px-1.5 py-0.5 rounded-sm shrink-0"
+            >private</span>
           </div>
 
           <!-- Description -->
@@ -151,7 +154,7 @@ function langColor(repo: GitHubRepo): string {
 
             <span class="ml-auto text-zinc-600">{{ relativeTime(repo.updatedAt) }}</span>
           </div>
-        </a>
+        </component>
       </div>
 
       <!-- Empty state -->

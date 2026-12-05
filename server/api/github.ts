@@ -2,70 +2,76 @@ import { defineEventHandler } from 'h3'
 
 const USERNAME = 'OnesmusWane'
 const PROFILE_URL = `https://github.com/${USERNAME}`
-const CACHE_TTL = 5 * 60 * 1000 // 5 minutes
+// 6 GitHub calls per refresh; 30 min keeps unauthenticated use well under 60/hour
+const CACHE_TTL = 30 * 60 * 1000
 
 // ── Curated featured repos with static fallbacks ────────────────────────────
-// Static data is always shown; live API data (stars, forks, updatedAt)
+// Static data is always shown; live API data (stars, forks, updatedAt, visibility)
 // enriches the display when repos are public or a token is supplied.
 const FEATURED: Array<{ slug: string; fallback: GitHubRepo }> = [
   {
-    slug: 'premax',
+    slug: 'veld-api',
     fallback: {
-      name: 'premax',
-      description: 'Public-facing website for Premax Autocare — premium automotive studio in Nairobi. Nuxt 3 SSR + Laravel REST API. Online booking, service showcase, gallery.',
-      language: 'Vue',
-      languageColor: '#41B883',
+      name: 'veld-api',
+      description: 'Multi-tenant farm-to-market API. Laravel 13, PostgreSQL 16 with row-level security, Redis, Reverb, domain events and append-only ledgers.',
+      language: 'PHP',
+      languageColor: '#4F5D95',
       stars: 0, forks: 0,
-      url: 'https://github.com/OnesmusWane/premax',
-      updatedAt: '2026-01-01T00:00:00Z',
+      url: 'https://github.com/OnesmusWane/veld-api',
+      updatedAt: '2026-09-27T00:00:00Z',
+      isPublic: false,
     },
   },
   {
-    slug: 'premax-admin',
+    slug: 'trader',
     fallback: {
-      name: 'premax-admin',
-      description: 'Internal admin SPA for Premax Autocare. Vue 3 + Laravel API. Workshop bookings, inventory management, POS, automated invoicing, and staff RBAC.',
-      language: 'Vue',
-      languageColor: '#41B883',
+      name: 'trader',
+      description: 'Trade Hero: bot trading workspace on the Deriv API. Nuxt 4, TypeScript, WebSocket market feeds, risk limits, Vitest and Playwright.',
+      language: 'TypeScript',
+      languageColor: '#3178C6',
       stars: 0, forks: 0,
-      url: 'https://github.com/OnesmusWane/premax-admin',
-      updatedAt: '2026-01-01T00:00:00Z',
+      url: 'https://github.com/OnesmusWane/trader',
+      updatedAt: '2026-12-01T00:00:00Z',
+      isPublic: false,
     },
   },
   {
     slug: 'tej-printbrands',
     fallback: {
       name: 'tej-printbrands',
-      description: 'Full business platform for Tej Printbrands creative studio. Nuxt 3 SSR public site + Vue 3 SPA admin. E-commerce, WhatsApp orders, M-Pesa + Stripe.',
+      description: 'E-commerce and back office for a Nairobi print studio. Laravel 12, Vue 3 admin, quotations, invoices and a WebP image pipeline.',
       language: 'PHP',
       languageColor: '#4F5D95',
       stars: 0, forks: 0,
       url: 'https://github.com/OnesmusWane/tej-printbrands',
-      updatedAt: '2026-06-01T00:00:00Z',
+      updatedAt: '2026-07-19T00:00:00Z',
+      isPublic: false,
     },
   },
   {
-    slug: 'php-rate-limiter',
+    slug: 'premax',
     fallback: {
-      name: 'php-rate-limiter',
-      description: 'Composable rate-limiting library for PHP and Laravel applications. Pluggable backends (Redis, in-memory), sliding window algorithm, PSR-7 middleware.',
-      language: 'PHP',
-      languageColor: '#4F5D95',
+      name: 'premax',
+      description: 'Public booking site for Premax Autoservice, a Nairobi car-care studio. Nuxt SSR on a Laravel REST API.',
+      language: 'Vue',
+      languageColor: '#41B883',
       stars: 0, forks: 0,
-      url: 'https://github.com/OnesmusWane/php-rate-limiter',
+      url: 'https://github.com/OnesmusWane/premax',
       updatedAt: '2026-01-01T00:00:00Z',
+      isPublic: false,
     },
   },
   {
-    slug: 'claim-intelligence-ai',
+    slug: 'premax-admin',
     fallback: {
-      name: 'claim-intelligence-ai',
-      description: 'AI-powered insurance claims analysis using LLMs. Python + FastAPI backend. Extracts structured data from unstructured claim documents; flags anomalies for case officers.',
-      language: 'Python',
-      languageColor: '#3572A5',
+      name: 'premax-admin',
+      description: 'Workshop admin for Premax Autoservice. Vue 3 and Laravel: bookings, inventory, POS, invoicing and staff roles.',
+      language: 'Vue',
+      languageColor: '#41B883',
       stars: 0, forks: 0,
-      url: 'https://github.com/OnesmusWane/claim-intelligence-ai',
+      url: 'https://github.com/OnesmusWane/premax-admin',
       updatedAt: '2026-01-01T00:00:00Z',
+      isPublic: false,
     },
   },
 ]
@@ -81,6 +87,8 @@ export interface GitHubRepo {
   forks: number
   url: string
   updatedAt: string
+  /** Only link to repos the API confirms are public, so visitors never hit a 404 */
+  isPublic: boolean
 }
 
 export interface GitHubCommit {
@@ -122,7 +130,7 @@ export default defineEventHandler(async (): Promise<GitHubPayload> => {
     }).catch(() => []),
   ])
 
-  // Merge live API data with static fallbacks — fallback always wins on identity fields,
+  // Merge live API data with static fallbacks — curated name and description always win,
   // live data enriches stars / forks / updatedAt when the repo is public.
   const repos: GitHubRepo[] = FEATURED.map(({ fallback }, i) => {
     const live = rawRepos[i]
@@ -132,8 +140,7 @@ export default defineEventHandler(async (): Promise<GitHubPayload> => {
       stars:     live.stargazers_count ?? fallback.stars,
       forks:     live.forks_count      ?? fallback.forks,
       updatedAt: live.updated_at       ?? fallback.updatedAt,
-      // Use GitHub's description if present, else keep the curated one
-      description: live.description?.length ? live.description : fallback.description,
+      isPublic:  live.private === false,
     }
   })
 

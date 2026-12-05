@@ -1,20 +1,16 @@
 <script setup lang="ts">
-const row1Visible = ref(false)
-const row2Visible = ref(false)
-const row3Visible = ref(false)
-
+const visible = ref(false)
 onMounted(() => {
-  row1Visible.value = true
-  setTimeout(() => { row2Visible.value = true }, 250)
-  setTimeout(() => { row3Visible.value = true }, 450)
+  requestAnimationFrame(() => { visible.value = true })
 })
 
-const facts = [
-  { label: 'At My1Health', value: 'since 2021' },
-  { label: 'Sole IMS owner', value: 'since Apr 2024' },
-  { label: 'Patients on platform', value: '53K+' },
-  { label: 'Incident SLA', value: '< 30 min' },
-  { label: 'Patient data incidents', value: '0' },
+const proof = [
+  { value: '5+ yrs', label: 'Production PHP & Laravel', note: 'Jan 2021 → today' },
+  { value: 'Sole owner', label: 'Of My1Health IMS', note: 'since April 2024' },
+  { value: '~99.9%', label: 'Platform uptime', note: 'on a live healthcare system' },
+  { value: '< 30 min', label: 'Incident response', note: 'any hour of the day' },
+  { value: '12% → <0.3%', label: 'Peak API timeouts', note: 'after a queue + cache redesign' },
+  { value: '0', label: 'Patient-data incidents', note: 'across real medical records' },
 ]
 </script>
 
@@ -22,113 +18,81 @@ const facts = [
   <section
     id="index"
     aria-label="Introduction"
-    class="max-w-6xl mx-auto px-4 md:px-8 pt-24 pb-16 md:pt-32 md:pb-24"
+    class="max-w-6xl mx-auto px-4 md:px-8 pt-20 pb-20 md:pt-28 md:pb-28"
   >
-    <!-- Eyebrow + Headline -->
     <div
       :class="[
-        'flex flex-col gap-6 transition-all duration-500',
-        row1Visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5',
+        'flex flex-col gap-7 transition-all duration-700',
+        visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4',
       ]"
     >
-      <div class="flex items-center gap-4 flex-wrap">
+      <div class="flex items-center gap-3 flex-wrap">
         <p class="font-mono text-xs uppercase text-zinc-500 tracking-widest">
-          // platform engineer · healthcare infrastructure · ai-powered systems
+          Onesmus Wane · Senior Backend Engineer · Nairobi
         </p>
         <span class="flex items-center gap-1.5 font-mono text-[11px] text-emerald-400 border border-emerald-900/50 bg-emerald-950/30 px-2.5 py-1 rounded-sm">
-          <span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-          Available
+          <span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse-dot" />
+          Open to senior backend roles
         </span>
       </div>
 
-      <h1 class="text-5xl md:text-7xl font-bold tracking-tight leading-[1.08] text-zinc-100 max-w-4xl">
-        I'm not looking for a job.
-        <span class="text-zinc-500"> I'm looking for</span>
-        a harder engineering problem to solve.
+      <h1 class="text-4xl sm:text-5xl md:text-7xl font-bold tracking-tight leading-[1.05] text-zinc-100 max-w-5xl">
+        I own the Laravel platform
+        <span class="text-zinc-500">a healthcare company runs on.</span>
       </h1>
 
-      <!-- Situation paragraph — facts, not claims -->
-      <p class="text-lg md:text-xl text-zinc-300 max-w-2xl leading-relaxed">
-        Joined My1Health in 2021 as an intern. Helped build IMS alongside a senior developer.
-        April 2024 — he left. No replacement. No assistant. I became the sole owner
-        of the system four business segments and 53,000+ patients run on.
-        Real medical records. Sub-30-minute incident SLA at any hour.
-        That's been the job since.
-        Now deliberately expanding into AI-powered systems.
-      </p>
+      <div class="flex flex-col gap-4 max-w-3xl text-lg md:text-xl text-zinc-300 leading-relaxed">
+        <p>
+          Since April 2024 I've been the sole technical owner of IMS, the system every My1Health
+          business line runs through. I design it, keep its database healthy, ship its releases
+          and handle its incidents. 53,000+ patients, 350+ hospitals and 50+ insurers depend on it
+          staying up.
+        </p>
+        <p class="text-zinc-400 text-base md:text-lg">
+          I joined as an intern in 2021 and grew with the system. Now I'm looking for the next
+          backend worth owning.
+        </p>
+      </div>
 
-      <!-- Facts strip — data points, no adjectives -->
-      <div class="flex flex-wrap gap-2" role="list" aria-label="Key facts">
-        <span
-          v-for="fact in facts"
-          :key="fact.label"
-          role="listitem"
-          class="font-mono text-[11px] border border-zinc-800 text-zinc-500 px-2.5 py-1 rounded-sm"
+      <div class="flex flex-wrap gap-3 pt-2">
+        <a
+          href="#system"
+          class="font-mono text-sm px-6 py-3 bg-blue-600 hover:bg-blue-500 text-white transition-colors rounded-sm tracking-wide"
         >
-          <span class="text-zinc-600">{{ fact.label }}:</span>
-          {{ fact.value }}
-        </span>
+          See the system I own
+        </a>
+        <a
+          href="/resume.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-mono text-sm px-6 py-3 border border-zinc-600 hover:border-blue-500 hover:text-blue-400 text-zinc-300 transition-colors rounded-sm tracking-wide"
+        >
+          Download CV
+        </a>
+        <a
+          href="mailto:onesmuswane@gmail.com"
+          class="font-mono text-sm px-6 py-3 border border-zinc-800 hover:border-zinc-600 text-zinc-400 hover:text-zinc-200 transition-colors rounded-sm tracking-wide"
+        >
+          onesmuswane@gmail.com
+        </a>
       </div>
     </div>
 
-    <!-- CTA Buttons -->
-    <div
+    <dl
       :class="[
-        'mt-10 flex flex-wrap gap-3 transition-all duration-500',
-        row2Visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5',
+        'mt-16 md:mt-20 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 border-t border-l border-zinc-800/80 transition-all duration-700 delay-200',
+        visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4',
       ]"
     >
-      <a
-        href="#work"
-        class="font-mono text-sm px-6 py-3 bg-blue-600 hover:bg-blue-500 text-white transition-colors rounded-sm tracking-wide"
+      <div
+        v-for="item in proof"
+        :key="item.label"
+        class="p-4 md:p-5 border-r border-b border-zinc-800/80 flex flex-col gap-1.5"
       >
-        View Projects
-      </a>
-      <a
-        href="/resume.pdf"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="font-mono text-sm px-6 py-3 border border-zinc-600 hover:border-blue-500 hover:text-blue-400 text-zinc-300 transition-colors rounded-sm tracking-wide"
-      >
-        Download Resume
-      </a>
-      <a
-        href="#contact"
-        class="font-mono text-sm px-6 py-3 border border-zinc-800 hover:border-zinc-600 text-zinc-500 hover:text-zinc-300 transition-colors rounded-sm tracking-wide"
-      >
-        Bring me a hard problem
-      </a>
-    </div>
-
-    <!-- Stat grid -->
-    <div
-      :class="[
-        'mt-16 grid grid-cols-2 md:grid-cols-4 border-t border-l border-zinc-800/80 transition-all duration-500',
-        row3Visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5',
-      ]"
-    >
-      <div class="p-4 md:p-6 border-r border-b border-zinc-800/80 flex flex-col gap-2">
-        <span class="font-mono text-[10px] uppercase text-zinc-500 tracking-wider">LOCATION</span>
-        <span class="font-mono text-sm text-zinc-200">Nairobi, KE</span>
+        <dt class="order-2 text-sm text-zinc-300 leading-snug">{{ item.label }}</dt>
+        <dd class="order-1 font-mono text-xl md:text-2xl font-semibold text-zinc-100 tracking-tight">{{ item.value }}</dd>
+        <dd class="order-3 font-mono text-[10px] uppercase tracking-wider text-zinc-600">{{ item.note }}</dd>
       </div>
-      <div class="p-4 md:p-6 border-r border-b border-zinc-800/80 flex flex-col gap-2">
-        <span class="font-mono text-[10px] uppercase text-zinc-500 tracking-wider">ROLE</span>
-        <span class="font-mono text-sm text-zinc-200">Platform Engineer · Laravel</span>
-      </div>
-      <div class="p-4 md:p-6 border-r border-b border-zinc-800/80 flex flex-col gap-2">
-        <span class="font-mono text-[10px] uppercase text-zinc-500 tracking-wider">STACK</span>
-        <span class="font-mono text-sm text-zinc-200">Laravel · Vue 3 · MySQL</span>
-      </div>
-      <div class="p-4 md:p-6 border-r border-b border-zinc-800/80 flex flex-col gap-2">
-        <span class="font-mono text-[10px] uppercase text-zinc-500 tracking-wider">STATUS</span>
-        <div class="flex items-center gap-2">
-          <div
-            aria-hidden="true"
-            class="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]"
-          />
-          <span class="font-mono text-sm text-zinc-200">Available</span>
-        </div>
-      </div>
-    </div>
+    </dl>
   </section>
 </template>

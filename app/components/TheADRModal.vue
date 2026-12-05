@@ -86,8 +86,6 @@ const statusClass = computed(() => {
                 <div class="flex flex-wrap items-center gap-3 font-mono text-[10px] uppercase text-zinc-500 tracking-widest">
                   <span class="text-zinc-400">{{ adr.id }}</span>
                   <span class="text-zinc-700">·</span>
-                  <span>{{ adr.date }}</span>
-                  <span class="text-zinc-700">·</span>
                   <span class="text-blue-500">{{ adr.projectTag }}</span>
                   <span class="text-zinc-700">·</span>
                   <span>READ_TIME: {{ adr.readTime }}</span>

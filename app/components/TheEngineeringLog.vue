@@ -6,7 +6,6 @@ const adrs: ADR[] = [
     id: 'ADR-042',
     fileName: 'ADR_042_REDIS_DUAL_ROLE.MD',
     title: 'Redis as Both Queue Backend and Primary Cache Driver',
-    date: '2026.04.12',
     projectTag: '[MY1HEALTH_IMS]',
     readTime: '5 MIN',
     status: 'ACCEPTED',
@@ -34,19 +33,18 @@ const adrs: ADR[] = [
     id: 'ADR-055',
     fileName: 'ADR_055_MODULAR_MONOLITH.MD',
     title: 'Modular Monolith over Microservices for IMS',
-    date: '2026.01.08',
     projectTag: '[MY1HEALTH_IMS]',
     readTime: '6 MIN',
     status: 'ACCEPTED',
     summary: {
-      context: 'Architecture planning for IMS surfaced a microservices vs monolith debate — five distinct domains (Patients, Referrals, Insurance, Rewards, Reports) each with independent scaling needs, but a 3-person engineering team.',
+      context: 'Architecture planning for IMS surfaced a microservices vs monolith debate — five distinct domains (Patients, Referrals, Insurance, Rewards, Reports) each with independent scaling needs, but a small engineering team.',
       decision: 'Modular monolith: a single Laravel application with strict domain module boundaries — own routes, services, models, and events per domain — communicating via Laravel events and service contracts, never direct cross-module model imports.',
       tradeoff: 'Sacrifices independent deployability per domain, but eliminates distributed system complexity (network calls, distributed tracing, service discovery) that would consume the team\'s entire operational capacity.',
     },
     sections: [
       {
         title: 'Context',
-        body: 'IMS serves five clearly bounded domains:\n- Patient Management (intake, KYC, profile, history)\n- Referral Engine (hospital matching, dispatch, tracking)\n- Insurance & TPA (pre-auth, billing, reconciliation)\n- Rewards & Loyalty (points, redemption, tier management)\n- Reporting & Analytics (case officer dashboards, executive views)\n\nThe temptation to split these into microservices was real — each domain has different scaling characteristics and different change velocity. Insurance integration changes rarely; Referral Engine changes weekly. However, the engineering team is 3 developers. The overhead of maintaining 5+ separately deployed services on cloud infrastructure without a dedicated DevOps function was evaluated against a well-structured monolith.',
+        body: 'IMS serves five clearly bounded domains:\n- Patient Management (intake, KYC, profile, history)\n- Referral Engine (hospital matching, dispatch, tracking)\n- Insurance & TPA (pre-auth, billing, reconciliation)\n- Rewards & Loyalty (points, redemption, tier management)\n- Reporting & Analytics (case officer dashboards, executive views)\n\nThe temptation to split these into microservices was real — each domain has different scaling characteristics and different change velocity. Insurance integration changes rarely; Referral Engine changes weekly. However, the engineering team is small. The overhead of maintaining 5+ separately deployed services on cloud infrastructure without a dedicated DevOps function was evaluated against a well-structured monolith.',
       },
       {
         title: 'Decision',
@@ -62,7 +60,6 @@ const adrs: ADR[] = [
     id: 'ADR-038',
     fileName: 'ADR_038_RBAC_SPATIE.MD',
     title: 'RBAC Architecture: Spatie/Permission + Policy Layer',
-    date: '2025.10.15',
     projectTag: '[MY1HEALTH_IMS]',
     readTime: '5 MIN',
     status: 'ACCEPTED',
@@ -89,24 +86,23 @@ const adrs: ADR[] = [
   {
     id: 'ADR-029',
     fileName: 'ADR_029_MYSQL_OVER_POSTGRES.MD',
-    title: 'MySQL 8.0 over PostgreSQL for All Production Platforms',
-    date: '2025.06.10',
+    title: 'MySQL 8.0 by Default; PostgreSQL Where the Database Must Enforce Isolation',
     projectTag: '[MULTI_PLATFORM]',
     readTime: '4 MIN',
     status: 'ACCEPTED',
     summary: {
       context: 'Every new project needed a relational DB. PostgreSQL offered technically superior features (JSONB, RLS, pgvector, LISTEN/NOTIFY) but Kenyan managed hosting providers — Safaricom Dev Cloud, Cloudoon, cPanel VPS — offer MySQL 8.0 as the only fully managed option.',
-      decision: 'MySQL 8.0 for IMS, Premax, and Tej Printbrands. PostgreSQL is reserved solely for the Farm Ecosystem Platform where TimescaleDB is a hard requirement for IoT time-series data.',
+      decision: 'MySQL 8.0 for IMS, Premax, and Tej Printbrands. PostgreSQL only where a feature MySQL lacks is a hard requirement — in practice Veld & Hive, which needs row-level security and JSONB.',
       tradeoff: 'Miss advanced PostgreSQL features but gain fully managed DB hosting, automatic backups, and zero DBA overhead on lean teams.',
     },
     sections: [
       {
         title: 'Context',
-        body: 'Three separate projects — IMS, Premax Autocare, and Tej Printbrands — all needed a production relational database in 2025. The evaluation was between:\n\nMySQL 8.0:\n- Available as a fully managed service from every Kenyan hosting provider we use\n- Excellent Laravel Eloquent integration (migrations, factories, JSON columns)\n- Team has 5+ years of production MySQL operations experience\n- Automatic backups, point-in-time recovery managed by provider\n\nPostgreSQL 16:\n- Technically superior: JSONB with GIN indexing, Row-Level Security, LISTEN/NOTIFY, pgvector extension\n- No managed offering from Safaricom Dev Cloud or Cloudoon without self-managed EC2-equivalent\n- Self-managed Postgres means the team owns backups, WAL archiving, vacuum tuning, and upgrades\n- With a 2–3 person engineering team across all projects, this is unsustainable',
+        body: 'Three separate projects — IMS, Premax Autocare, and Tej Printbrands — all needed a production relational database in 2025. The evaluation was between:\n\nMySQL 8.0:\n- Available as a fully managed service from every Kenyan hosting provider we use\n- Excellent Laravel Eloquent integration (migrations, factories, JSON columns)\n- Team has 5+ years of production MySQL operations experience\n- Automatic backups, point-in-time recovery managed by provider\n\nPostgreSQL 16:\n- Technically superior: JSONB with GIN indexing, Row-Level Security, LISTEN/NOTIFY, pgvector extension\n- No managed offering from Safaricom Dev Cloud or Cloudoon without self-managed EC2-equivalent\n- Self-managed Postgres means the team owns backups, WAL archiving, vacuum tuning, and upgrades\n- With a small team across all projects, this is unsustainable',
       },
       {
         title: 'Decision',
-        body: 'MySQL 8.0 for all production relational data on IMS, Premax, and Tej Printbrands. The following MySQL 8.0 features cover the use cases that would otherwise pull us to Postgres:\n\n- Native JSON columns with JSON_EXTRACT and generated virtual columns for indexing (replaces simple JSONB)\n- MySQL roles for application user privilege scoping (replaces need for RLS in current access patterns)\n- Window functions (ROW_NUMBER, RANK, LAG) for reporting queries\n- Full-text search (replaces simple Postgres tsvector use cases)\n\nPostgreSQL exception: Farm Ecosystem Platform uses PostgreSQL + TimescaleDB for IoT sensor telemetry. This is the only system where time-series range queries and hypertable partitioning justify the self-managed overhead.',
+        body: 'MySQL 8.0 for all production relational data on IMS, Premax, and Tej Printbrands. The following MySQL 8.0 features cover the use cases that would otherwise pull us to Postgres:\n\n- Native JSON columns with JSON_EXTRACT and generated virtual columns for indexing (replaces simple JSONB)\n- MySQL roles for application user privilege scoping (replaces need for RLS in current access patterns)\n- Window functions (ROW_NUMBER, RANK, LAG) for reporting queries\n- Full-text search (replaces simple Postgres tsvector use cases)\n\nPostgreSQL exception: Veld & Hive, a multi-tenant marketplace, runs on PostgreSQL 16. Database-enforced tenant isolation (row-level security) and JSONB attributes per asset type are hard requirements there, and they justify owning the database operations.',
       },
       {
         title: 'Consequences',
@@ -115,66 +111,9 @@ const adrs: ADR[] = [
     ],
   },
   {
-    id: 'ADR-051',
-    fileName: 'ADR_051_TIMESCALEDB_IOT.MD',
-    title: 'TimescaleDB over InfluxDB for Farm IoT Telemetry',
-    date: '2026.05.20',
-    projectTag: '[FARM_ECOSYSTEM]',
-    readTime: '7 MIN',
-    status: 'PROPOSED',
-    summary: {
-      context: '24 hive weight sensors, soil moisture probes across 4 acres, and climate sensors in poultry/rabbitry units emit readings every 15 minutes — ~3,000 data points/day scaling to 1M+ records/year. Standard MySQL timestamp-indexed tables became too slow for week-over-week trend queries within 3 months of prototyping.',
-      decision: 'TimescaleDB on PostgreSQL for all sensor telemetry, keeping MySQL for the operational farm management data. Hypertables partition automatically by time and stay queryable with standard SQL.',
-      tradeoff: 'Self-managed PostgreSQL instance (no managed TimescaleDB in Kenya) vs InfluxDB\'s managed cloud — but TimescaleDB keeps the team on familiar SQL and avoids learning Flux as a second query language.',
-    },
-    sections: [
-      {
-        title: 'Context',
-        body: 'Farm sensor network as of mid-2026:\n- 24 hive weight sensors (Apimonitor-compatible, MQTT protocol) — tracking honey accumulation curves and swarm detection via sudden weight drops\n- 12 soil moisture probes across 4 acres (capacitive sensors on Raspberry Pi GPIO)\n- 6 climate sensors in poultry and rabbitry units (temperature, humidity, CO2)\n- Drip irrigation pressure monitors (4 zones)\n\nReading interval: every 15 minutes per sensor. Total: ~3,000 readings/day → ~1.1M/year.\n\nPrototype data was stored in a MySQL sensor_readings table with a composite index on (sensor_id, recorded_at). By month 3 of prototype data, the query "show me hive 14\'s weight trend over the last 8 weeks" took 4.2 seconds — unacceptable for the real-time farm dashboard. The AI agent also needs to run rolling-window aggregations (7-day averages, anomaly detection on 30-day baselines) at query time.',
-      },
-      {
-        title: 'Decision',
-        body: 'Hybrid storage architecture:\n\nTIMESCALEDB (PostgreSQL + extension) for telemetry:\n- sensor_readings hypertable, partitioned by recorded_at (weekly chunks)\n- Continuous aggregates: pre-computed 1-hour and 1-day rollups materialised automatically\n- Data retention policy: raw 15-min data kept for 90 days, 1-hour aggregates for 2 years, 1-day aggregates indefinitely\n- TimescaleDB compression on chunks older than 14 days (87% storage reduction on test data)\n\nMYSQL for operational data:\n- Farm entities: hives, plots, flocks, sensors (registration + metadata)\n- Production logs: harvest records, mortality events, feed purchases\n- Marketplace: orders, inventory, customer data\n\nBOTH exposed via the same Laravel API — the Farm module uses two DB connections (farm_ops: MySQL, farm_telemetry: PostgreSQL).',
-      },
-      {
-        title: 'Consequences',
-        body: 'Positive:\n- 8-week trend query on hive weight: 4.2s (MySQL) → 180ms (TimescaleDB with continuous aggregate)\n- Continuous aggregates are automatically maintained by TimescaleDB — no cron job to manage\n- Standard SQL throughout — the AI agent\'s analytic queries are plain SQL window functions, not Flux or PromQL\n- Compression cuts storage cost significantly for historical data\n\nNegative:\n- Self-managed PostgreSQL + TimescaleDB instance — team owns backup, vacuum, and upgrade cycles. Mitigated with pg_dump cron to S3 and pgBackRest for WAL archiving\n- Two DB connections in the Laravel application adds configuration complexity and requires careful transaction boundary design (cross-DB transactions are not atomic)\n- TimescaleDB\'s continuous aggregate refresh can lag under burst ingestion — acceptable for 15-minute sensor intervals, not for sub-minute real-time use cases\n\nStatus: Architecture validated on 3-month prototype dataset. Full deployment pending IoT hardware procurement.',
-      },
-    ],
-  },
-  {
-    id: 'ADR-033',
-    fileName: 'ADR_033_SSR_SPA_SPLIT.MD',
-    title: 'Nuxt 3 SSR for Public Sites + Vue 3 SPA for Admin Panels',
-    date: '2025.09.03',
-    projectTag: '[PREMAX / TEJ_PRINTBRANDS]',
-    readTime: '4 MIN',
-    status: 'ACCEPTED',
-    summary: {
-      context: 'Premax and Tej Printbrands each serve two distinct audiences: public visitors needing SEO-optimised pages, and internal admin users managing bookings, inventory, and content. Building one unified app would force either SSR overhead on the admin or SEO-killing SPA rendering on the public site.',
-      decision: 'Two separate deployments per project: Nuxt 3 SSR for the public website, standalone Vue 3 SPA for the admin panel. Both consume the same Laravel API backend via Sanctum token authentication.',
-      tradeoff: 'Two frontend codebases per project to maintain, but Premax now ranks organically for "luxury car service Nairobi" and "ceramic coating Nairobi" — traffic that an SPA would not have captured.',
-    },
-    sections: [
-      {
-        title: 'Context',
-        body: 'Both Premax and Tej Printbrands have two fundamentally different frontend audiences:\n\nPUBLIC SITE users:\n- Potential customers landing from Google Search\n- Need: fast First Contentful Paint (FCP), server-rendered meta tags for SEO, structured data for Google rich results\n- Critical pages: Service listings, portfolio/gallery, booking form, pricing\n- These pages change infrequently (content admin updates them weekly)\n\nADMIN PANEL users:\n- Workshop managers (Premax) and studio staff (Tej)\n- Need: rich interactive UI — booking calendars, drag-and-drop content editors, real-time job status boards\n- Never indexed by search engines\n- Heavy client-side state: active job queues, live inventory counts, multi-step forms\n\nBuilding this as one Nuxt SSR app would mean SSR rendering overhead on admin routes that have zero SEO value. Building it as one Vue SPA means the public-facing service pages are not crawlable — Google\'s client-side rendering support is inconsistent enough that we cannot rely on it for business-critical organic traffic.',
-      },
-      {
-        title: 'Decision',
-        body: 'Two deployments per project sharing one Laravel API:\n\nPUBLIC SITE (Nuxt 3, SSR):\n- Full SSR for service pages, portfolio, and booking flow\n- useSeoMeta + JSON-LD structured data per page type\n- Nuxt Image for automatic WebP conversion and lazy loading\n- Aggressive Nginx caching: service pages cached 5 minutes, portfolio 30 minutes (purged on admin content update via Laravel webhook)\n- Core Web Vitals target: LCP < 2.5s, CLS < 0.1\n\nADMIN PANEL (Vue 3 SPA):\n- Static build served from the same server, /admin path, separate nginx location block\n- Vuetify 3 component library for rapid admin UI development\n- Pinia for complex client state (job queues, notification feeds)\n- Laravel Sanctum SPA tokens — auth cookie scoped to same domain\n- Role-based route guards at the Vue Router level (mirrored from backend policies)',
-      },
-      {
-        title: 'Consequences',
-        body: 'Positive:\n- Premax ranks on page 1 for "luxury car detailing Nairobi" and "ceramic coating Kiambu Road" — directly attributable to SSR + structured data. Organic bookings increased 40% in 3 months post-launch\n- Admin panel deploy is independent of public site — a broken admin build never affects public traffic\n- Admin Vuetify components are significantly richer than what we could build from scratch in the same timeline\n\nNegative:\n- Two frontend codebases per project: ~30% of UI components (buttons, form elements, data tables) are duplicated across admin and public apps. A shared component library is the next architectural priority\n- Deployment pipeline is more complex: two build steps, two nginx config blocks, one API. Managed with separate CI/CD jobs that deploy in parallel\n- Sanctum SPA token scoping requires careful cookie domain configuration — caused a 2-hour debugging session on the Tej staging environment when subdomain config was wrong',
-      },
-    ],
-  },
-  {
     id: 'ADR-047',
     fileName: 'ADR_047_WEBHOOK_VS_POLLING.MD',
     title: 'Insurance Pre-Auth: Webhook Push over Polling',
-    date: '2026.02.28',
     projectTag: '[MY1HEALTH_IMS]',
     readTime: '5 MIN',
     status: 'ACCEPTED',
@@ -186,7 +125,7 @@ const adrs: ADR[] = [
     sections: [
       {
         title: 'Context',
-        body: 'When a case officer submits a pre-authorisation request to an insurance TPA on behalf of a patient, the TPA\'s review process is asynchronous — responses arrive anywhere from 2 minutes to 48 hours depending on the TPA, coverage type, and treatment complexity.\n\nThe original IMS implementation used a Laravel scheduled command that ran every 5 minutes, looping through all open pre-auth requests and calling each TPA\'s status endpoint. Within 6 weeks of production launch:\n\n- 3 TPAs sent rate-limiting warnings (429 responses began appearing)\n- One TPA (Aetna integration) threatened to revoke API access citing "polling abuse"\n- Daily outbound call volume: ~14,400 calls (100 TPAs × 12 polls/hour × 12 hours active)\n- Status-changed calls: ~120/day — meaning 99.2% of calls returned no useful information\n\nThis was clearly unsustainable.',
+        body: 'When a case officer submits a pre-authorisation request to an insurance TPA on behalf of a patient, the TPA\'s review process is asynchronous — responses arrive anywhere from 2 minutes to 48 hours depending on the TPA, coverage type, and treatment complexity.\n\nThe original IMS implementation used a Laravel scheduled command that ran every 5 minutes, looping through all open pre-auth requests and calling each TPA\'s status endpoint. Within 6 weeks of production launch:\n\n- 3 TPAs sent rate-limiting warnings (429 responses began appearing)\n- One TPA escalated the volume as a potential breach of its API terms\n- Daily outbound call volume: ~14,400 calls (100 TPAs × 12 polls/hour × 12 hours active)\n- Status-changed calls: ~120/day — meaning 99.2% of calls returned no useful information\n\nThis was clearly unsustainable.',
       },
       {
         title: 'Decision',
@@ -195,6 +134,33 @@ const adrs: ADR[] = [
       {
         title: 'Consequences',
         body: 'Positive:\n- Outbound API calls: 14,400/day → 2,160/day (fallback polling only) = 85% reduction\n- Zero rate-limit incidents since migration (3 months)\n- Pre-auth status update latency: was up to 5 minutes lag (polling interval), now near-real-time for webhook-capable TPAs\n- Case officers see live status changes in the dashboard without page refresh (WebSocket broadcast on PreAuthStatusChanged event)\n\nNegative:\n- Public webhook endpoint is now an attack surface. HMAC verification is strong, but we also added IP allowlisting for TPAs that publish their IP ranges\n- Replay attack window (5 minutes) was contentious — some TPAs have clock drift > 2 minutes. Had to extend to 5 min and accept a slightly larger replay window\n- Dual-path (webhook + polling) means the same PreAuthStatusChanged event can fire from two different code paths — required careful deduplication using a processed_at idempotency check on the pre-auth record before status update',
+      },
+    ],
+  },
+  {
+    id: 'VELD-003',
+    fileName: 'VELD_003_ROW_LEVEL_SECURITY.MD',
+    title: 'Tenant Isolation with PostgreSQL Row-Level Security',
+    projectTag: '[VELD_AND_HIVE]',
+    readTime: '4 MIN',
+    status: 'ACCEPTED',
+    summary: {
+      context: 'Veld & Hive puts many farms and consignment suppliers in one database: their assets, stock, orders, payments and payouts. Filtering by tenant_id in Eloquent works until one query forgets it, and a marketplace that holds other people\'s money cannot depend on remembering.',
+      decision: 'Enforce isolation in PostgreSQL itself. Every tenant-scoped table gets row-level security, enabled and forced, with a tenant_isolation policy that compares tenant_id to a per-request app.tenant_id setting for both reads and writes.',
+      tradeoff: 'Every code path must set the tenant before it queries, including queue workers and long-running processes, and cross-tenant admin work needs a deliberate path. In exchange, a missing where clause returns nothing instead of someone else\'s data.',
+    },
+    sections: [
+      {
+        title: 'Context',
+        body: 'Veld & Hive is a multi-tenant farm-to-market platform. Tenants (farms) record hive and livestock lifecycles, run production, hold inventory and sell through a shared marketplace, alongside consignment suppliers who are paid out from sales.\n\nThat means one database holds many businesses\' operational data and money: orders, payments, refunds, supplier payables and payouts.\n\nThe usual Laravel approach is a global scope that adds where tenant_id = ? to every query. It works, but it is enforced only by convention. A raw query, a report, a new relationship or a job that runs outside the HTTP request can skip it silently, and the failure mode is one farm seeing another farm\'s revenue.',
+      },
+      {
+        title: 'Decision',
+        body: 'Move the guarantee into the database:\n\n- Every tenant-scoped table carries a tenant_id (uuid) column. The first migration covers 26 tables: assets, production runs, inventory, orders, payments, refunds, supplier payables and payouts, event logs and sales summaries among them. Tables added later get the same treatment.\n- Each table has row-level security enabled and FORCED, so the policy applies even to the table owner the application connects as.\n- One policy per table, tenant_isolation, with both USING (reads) and WITH CHECK (writes) set to tenant_id = nullif(current_setting(\'app.tenant_id\', true), \'\')::uuid.\n- A TenantContext service sets app.tenant_id with set_config() for each request, once the tenant is resolved.\n\nIf no tenant is set, the setting is empty, nullif() turns it into NULL, and the policy matches no rows. The default is to fail closed.',
+      },
+      {
+        title: 'Consequences',
+        body: 'Positive:\n- Isolation no longer depends on every developer remembering a scope. It holds for raw SQL, reports and jobs too.\n- WITH CHECK means a bug can\'t write a row into another tenant\'s data, not just read one.\n- Failing closed turns a missing tenant into an empty result, which is easy to spot in testing, instead of a data leak.\n\nNegative:\n- set_config() is called with is_local = false, so the value lasts for the database session. Anything that reuses a connection across tenants (queue workers, persistent connections) must reset it, or it will act as the previous tenant.\n- Platform-level views (admin dashboards, cross-tenant reporting) need a deliberate, audited path around the policy.\n- PostgreSQL is self-managed here, so backups and upgrades are mine, which is the tradeoff ADR-029 describes.',
       },
     ],
   },
@@ -215,19 +181,16 @@ function statusClass(status: ADR['status']) {
 
 <template>
   <section
-    id="log"
-    aria-labelledby="log-heading"
+    id="decisions"
+    aria-labelledby="decisions-heading"
     class="max-w-6xl mx-auto px-4 md:px-8 py-24 border-t border-zinc-800/80"
   >
-    <div class="flex items-baseline gap-4 mb-12">
-      <span class="font-mono text-xs text-zinc-500 uppercase tracking-widest">// ENGINEERING_LOG</span>
-      <h2 id="log-heading" class="text-2xl font-semibold tracking-tight text-zinc-100">
-        Architecture Decisions
-      </h2>
-      <span aria-hidden="true" class="font-mono text-xs text-zinc-600">
-        {{ adrs.length < 10 ? `0${adrs.length}` : adrs.length }}
-      </span>
-    </div>
+    <AppSectionHeader
+      eyebrow="// architecture_decision_records"
+      title="Decisions I made, and what they cost"
+      heading-id="decisions-heading"
+      intro="Every significant choice gets written down: the context, the decision and the downside I accepted. These are the records behind the systems above."
+    />
 
     <div class="flex flex-col gap-6">
       <!-- Featured entry -->
@@ -259,8 +222,6 @@ function statusClass(status: ADR['status']) {
             </div>
             <div class="flex flex-wrap items-center gap-3 font-mono text-[10px] uppercase text-zinc-500 tracking-widest">
               <span class="text-zinc-400">{{ featuredAdr.id }}</span>
-              <span class="text-zinc-700">·</span>
-              <span>{{ featuredAdr.date }}</span>
               <span class="text-zinc-700">·</span>
               <span class="text-blue-500">{{ featuredAdr.projectTag }}</span>
               <span class="text-zinc-700">·</span>
@@ -312,8 +273,6 @@ function statusClass(status: ADR['status']) {
               </h4>
             </div>
             <div class="flex items-center gap-3 font-mono text-[10px] uppercase text-zinc-500 tracking-widest truncate">
-              <span>{{ adr.date }}</span>
-              <span class="text-zinc-700">·</span>
               <span class="text-blue-500">{{ adr.projectTag }}</span>
               <span class="text-zinc-700 hidden sm:inline">·</span>
               <span class="hidden sm:inline truncate">CTX: {{ adr.summary.context }}</span>

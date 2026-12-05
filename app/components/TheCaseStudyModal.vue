@@ -223,7 +223,7 @@ function badge(type: string | undefined) {
 
               <!-- ── Business Impact ── -->
               <div class="flex flex-col gap-4 border-t border-zinc-800/60 pt-8">
-                <span class="font-mono text-[10px] uppercase text-zinc-500 tracking-widest">BUSINESS IMPACT</span>
+                <span class="font-mono text-[10px] uppercase text-zinc-500 tracking-widest">AT A GLANCE</span>
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
                   <div
                     v-for="m in project.metrics"

@@ -2,10 +2,12 @@
 const appConfig = useAppConfig()
 
 const links = [
-  { href: '#index', label: 'home' },
-  { href: '#work', label: 'work' },
-  { href: '#skills', label: 'skills' },
-  { href: '#log', label: 'decisions' },
+  { href: '#system', label: 'system' },
+  { href: '#record', label: 'record' },
+  { href: '#data', label: 'data' },
+  { href: '#decisions', label: 'decisions' },
+  { href: '#projects', label: 'projects' },
+  { href: '#experience', label: 'experience' },
   { href: '#contact', label: 'contact' },
 ]
 </script>
@@ -24,9 +26,18 @@ const links = [
         ◆ onesmus.wane
       </a>
 
-      <div class="hidden md:flex items-center gap-8">
+      <a
+        href="/resume.pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="md:hidden font-mono text-[10px] uppercase tracking-widest text-zinc-400 border border-zinc-700 px-3 py-1.5 rounded-sm"
+      >
+        CV
+      </a>
+
+      <div class="hidden md:flex items-center gap-6 lg:gap-8">
         <!-- Page anchor links -->
-        <div role="list" class="flex items-center gap-8 font-mono text-xs uppercase text-zinc-500 tracking-wider">
+        <div role="list" class="flex items-center gap-4 lg:gap-6 font-mono text-xs uppercase text-zinc-500 tracking-wider">
           <a
             v-for="link in links"
             :key="link.href"
@@ -71,10 +82,10 @@ const links = [
             href="/resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Download resume PDF"
+            aria-label="Download CV as PDF"
             class="font-mono text-[10px] uppercase tracking-widest text-zinc-500 border border-zinc-700 px-3 py-1.5 hover:border-blue-500 hover:text-blue-400 transition-colors rounded-sm"
           >
-            Resume
+            CV
           </a>
         </div>
       </div>
